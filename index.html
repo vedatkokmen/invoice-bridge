@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InvoiceBridge — turn time notes into invoice-ready lines</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Freelancer workflow</p>
+        <h1>Turn messy time notes into invoice‑ready line items.</h1>
+        <p class="sub">Paste raw notes, set your rate, and get clean line items + totals in one click.</p>
+      </div>
+      <div class="card highlights">
+        <div>
+          <h3>Before</h3>
+          <p>Copying time entries between tools, missing hours, and rebuilding invoices by hand.</p>
+        </div>
+        <div>
+          <h3>After</h3>
+          <p>Structured invoice lines with totals you can paste into any invoicing tool.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>1) Your billing details</h2>
+        <div class="row">
+          <label>
+            Client name
+            <input id="clientName" type="text" placeholder="Acme Studio" />
+          </label>
+          <label>
+            Hourly rate
+            <div class="input-group">
+              <span class="prefix">$</span>
+              <input id="rate" type="number" min="0" step="1" placeholder="75" />
+            </div>
+          </label>
+          <label>
+            Currency
+            <select id="currency">
+              <option value="$">$</option>
+              <option value="€">€</option>
+              <option value="£">£</option>
+              <option value="₹">₹</option>
+              <option value="¥">¥</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2) Paste raw time notes</h2>
+        <p class="hint">Format: <strong>Task | Hours | Notes</strong> (one per line)</p>
+        <textarea id="notes" rows="8" placeholder="Landing page revisions | 2.5 | Updated hero + pricing copy
+Client kickoff call | 1 | Agenda + next steps
+Analytics audit | 3 | GA4 events + report"></textarea>
+        <div class="actions">
+          <button id="generate" class="primary">Generate invoice lines</button>
+          <button id="loadExample" class="ghost">Load example</button>
+          <button id="clearAll" class="ghost">Clear</button>
+        </div>
+        <p id="error" class="error hidden"></p>
+      </section>
+
+      <section class="card">
+        <h2>3) Invoice-ready output</h2>
+        <div class="output">
+          <div class="output-header">
+            <div>
+              <p class="label">Client</p>
+              <p id="clientOut" class="value">—</p>
+            </div>
+            <div>
+              <p class="label">Total hours</p>
+              <p id="totalHours" class="value">0</p>
+            </div>
+            <div>
+              <p class="label">Total amount</p>
+              <p id="totalAmount" class="value">$0</p>
+            </div>
+          </div>
+          <div class="output-body">
+            <pre id="lineItems">No line items yet.</pre>
+          </div>
+          <div class="actions">
+            <button id="copyLines" class="primary">Copy line items</button>
+            <button id="copyTotals" class="ghost">Copy totals</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card secondary">
+        <h2>Checklist (don’t miss billable time)</h2>
+        <ul>
+          <li>Include research, testing, and admin in your notes.</li>
+          <li>Use decimals (e.g., 1.5) to keep totals accurate.</li>
+          <li>Keep notes short so they paste cleanly into invoices.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>InvoiceBridge is a lightweight helper. Nothing is stored — it runs entirely in your browser.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
